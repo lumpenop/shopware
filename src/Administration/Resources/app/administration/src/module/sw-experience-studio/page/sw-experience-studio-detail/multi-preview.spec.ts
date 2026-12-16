@@ -313,7 +313,7 @@ describe('multiple previews of one layout', () => {
             '.sw-experience-studio-canvas__frame-history button, .sw-experience-studio-frame-menu button, .sw-experience-studio-canvas__close-frame',
         );
 
-        expect(buttons).toHaveLength(5);
+        expect(buttons).toHaveLength(6);
         for (const button of buttons) {
             expect(button.classes()).toEqual(
                 expect.arrayContaining([

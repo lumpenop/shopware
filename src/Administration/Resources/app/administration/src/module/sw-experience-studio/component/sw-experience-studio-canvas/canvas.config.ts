@@ -35,6 +35,8 @@ export type CanvasFrame = {
     previewEntityId: string | null;
     languageId?: string;
     isActive: boolean;
+    /** The layout was never saved, so it has no saved state that a preview tab could show. */
+    isNew?: boolean;
 };
 
 /** @private @sw-package discovery */

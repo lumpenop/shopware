@@ -1,3 +1,4 @@
+import type { RouteLocationNormalized } from 'vue-router';
 import './store/experience-studio-workspace.store';
 import defaultSearchConfiguration from './default-search-configuration';
 
@@ -12,6 +13,9 @@ import './store/experience-studio-style-option.store';
  * @sw-package discovery
  */
 Shopware.Component.register('sw-experience-studio-detail', () => import('./page/sw-experience-studio-detail'));
+
+/** @private @sw-package discovery */
+Shopware.Component.register('sw-experience-studio-preview-tab', () => import('./page/sw-experience-studio-preview-tab'));
 
 /**
  * @private
@@ -448,6 +452,35 @@ Shopware.Module.register('sw-experience-studio', {
                 parentPath: 'sw.experience.studio.index',
                 privilege: 'experience_studio.viewer',
                 noNav: true,
+            },
+        },
+        preview: {
+            component: 'sw-experience-studio-preview-tab',
+            path: 'preview/:layoutId',
+            meta: {
+                privilege: 'experience_studio.viewer',
+                noNav: true,
+            },
+            props: {
+                default(route: RouteLocationNormalized) {
+                    const selection = Object.fromEntries(
+                        [
+                            'entityId',
+                            'languageId',
+                            'viewport',
+                            'salesChannelId',
+                        ].flatMap((key) => {
+                            const value = route.query[key];
+
+                            return typeof value === 'string' && value.length > 0 ? [[key, value]] : [];
+                        }),
+                    );
+
+                    return {
+                        layoutId: route.params.layoutId,
+                        selection,
+                    };
+                },
             },
         },
     },

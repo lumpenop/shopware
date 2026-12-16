@@ -164,7 +164,9 @@
                     <div class="sw-experience-studio-canvas__frame-actions">
                         <sw-experience-studio-frame-menu
                             :label="$t('sw-experience-studio.detail.canvas.previewActions', { name: frame.ariaLabel ?? frame.label ?? frame.layout.name })"
+                            :can-open-preview="!frame.isNew"
                             @open-another="$emit('frame-open-another', frame.id)"
+                            @open-preview="$emit('frame-open-preview', frame.id)"
                             @translate="$emit('frame-translate', frame.id)"
                         >
                             <template
